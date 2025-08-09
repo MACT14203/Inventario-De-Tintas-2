@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventario de Tintas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Inventario de Tintas</h1>
+  <input type="text" id="phoneNumber" placeholder="Número WhatsApp" />
+  <button onclick="savePhoneNumber()">Guardar Número</button>
+  <div id="product-grid" class="grid"></div>
+  <textarea id="notes" placeholder="Escribe tus anotaciones aquí"></textarea>
+  <div class="buttons">
+    <button onclick="downloadResumen()">Descargar Resumen</button>
+    <button onclick="sendWhatsApp()">Enviar por WhatsApp</button>
+  </div>
+
+  <!-- Modal Info -->
+  <div id="infoModal" class="modal hidden">
+    <div class="modal-content">
+      <span onclick="closeInfoModal()" class="close">&times;</span>
+      <p id="infoText"></p>
+    </div>
+  </div>
+
+  <!-- Modal Ajuste -->
+  <div id="adjustModal" class="modal hidden">
+    <div class="modal-content">
+      <span onclick="closeAdjustModal()" class="close">&times;</span>
+      <h2 id="adjustTitle"></h2>
+      <p>Cantidad actual: <span id="currentAdjust"></span></p>
+      <div class="adjust-buttons">
+        <button onclick="adjustInventory(-1)">-</button>
+        <button onclick="adjustInventory(1)">+</button>
+      </div>
+      <input id="adjustReason" placeholder="Dónde se usó" />
+      <button onclick="confirmAdjustment()">Confirmar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
